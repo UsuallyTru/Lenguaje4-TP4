@@ -36,8 +36,8 @@ export default function Contacto() {
           nombre: form.nombre,
           email: form.email,
           mensaje: form.mensaje,
-          _subject: "Nuevo mensaje desde TP3", 
-          _gotcha: "",                 
+          _subject: "Nuevo mensaje desde TP3",
+          _gotcha: "",
         }),
       });
 
@@ -53,57 +53,74 @@ export default function Contacto() {
 
   return (
     <>
-      <main className="card" role="main">
+      <main className="card contacto-card shell" role="main">
         <h1>Contacto</h1>
         <p>Completá el formulario y te respondemos a la brevedad.</p>
 
-        <form className="form" onSubmit={onSubmit} noValidate>
-          <div className="field">
-            <label htmlFor="nombre">Nombre</label>
-            <input
-              id="nombre"
-              name="nombre"
-              value={form.nombre}
-              onChange={(e) => setForm(f => ({ ...f, nombre: e.target.value }))}
-              placeholder="Tu nombre"
-              autoComplete="name"
-            />
-            {errors.nombre && <small className="error">{errors.nombre}</small>}
+        <div className="contacto-contenido">
+          {/* FORMULARIO */}
+          <form className="form" onSubmit={onSubmit} noValidate>
+            <div className="field">
+              <label htmlFor="nombre">Nombre</label>
+              <input
+                id="nombre"
+                name="nombre"
+                value={form.nombre}
+                onChange={(e) => setForm(f => ({ ...f, nombre: e.target.value }))}
+                placeholder="Tu nombre"
+                autoComplete="name"
+              />
+              {errors.nombre && <small className="error">{errors.nombre}</small>}
+            </div>
+
+            <div className="field">
+              <label htmlFor="email">Dirección de Correo</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
+                placeholder="ej: usuario@mail.com"
+                autoComplete="email"
+              />
+              {errors.email && <small className="error">{errors.email}</small>}
+            </div>
+
+            <div className="field">
+              <label htmlFor="mensaje">Mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows={5}
+                value={form.mensaje}
+                onChange={(e) => setForm(f => ({ ...f, mensaje: e.target.value }))}
+                placeholder="Escribí tu consulta…"
+              />
+              {errors.mensaje && <small className="error">{errors.mensaje}</small>}
+            </div>
+
+            {fail && <p className="error" role="alert">{fail}</p>}
+
+            <button className="btn" type="submit" disabled={sending}>
+              {sending ? "Enviando..." : "Enviar"}
+            </button>
+          </form>
+
+          {/* MAPA */}
+          <div className="mapa">
+            <iframe
+              title="Ubicación del hotel"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.688826885009!2d-58.44223392530661!3d-34.63817285964948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccb8ae20e0d87%3A0x7ed74f252a4e4212!2sUniversidad%20Cat%C3%B3lica%20de%20Salta!5e0!3m2!1ses-419!2sar!4v1706201234567!5m2!1ses-419!2sar"
+              width="100%"
+              height="350"
+              style={{ border: "0", borderRadius: "12px" }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
-
-          <div className="field">
-            <label htmlFor="email">Dirección de Correo</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
-              placeholder="ej: usuario@mail.com"
-              autoComplete="email"
-            />
-            {errors.email && <small className="error">{errors.email}</small>}
-          </div>
-
-          <div className="field">
-            <label htmlFor="mensaje">Mensaje</label>
-            <textarea
-              id="mensaje"
-              name="mensaje"
-              rows={5}
-              value={form.mensaje}
-              onChange={(e) => setForm(f => ({ ...f, mensaje: e.target.value }))}
-              placeholder="Escribí tu consulta…"
-            />
-            {errors.mensaje && <small className="error">{errors.mensaje}</small>}
-          </div>
-
-          {fail && <p className="error" role="alert">{fail}</p>}
-
-          <button className="btn" type="submit" disabled={sending}>
-            {sending ? "Enviando..." : "Enviar"}
-          </button>
-        </form>
+        </div>
       </main>
 
       {ok && (

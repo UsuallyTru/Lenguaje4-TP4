@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import "../App.css";
 
@@ -52,22 +51,43 @@ export default function Home() {
   }
 
   return (
-    <main className="card">
-      <h1>Subir imagen y mostrarla</h1>
-      <p>Elegí un archivo de imagen. El contenido se lee con la <b>File API</b> y se muestra abajo.</p>
+    <div className="centered">
+      <main className="card shell">
+        <h1>Subir imagen y mostrarla</h1>
+        <p>
+          Elegí un archivo de imagen. El contenido se lee con la <b>File API</b> y se muestra abajo.
+        </p>
 
-      <div className="row">
-        <label htmlFor="fileInput">Archivo:</label>
-        <input id="fileInput" ref={inputRef} type="file" accept="image/*" onChange={handleChange}/>
-        <button className="btn" type="button" onClick={resetPreview}>Limpiar</button>
-      </div>
+        <div className="row">
+          <label htmlFor="fileInput">Archivo:</label>
+          <input
+            id="fileInput"
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleChange}
+          />
+          <button className="btn" type="button" onClick={resetPreview}>
+            Limpiar
+          </button>
+        </div>
 
-      <p className="error" role="alert" aria-live="polite">{errorText}</p>
+        <p className="error" role="alert" aria-live="polite">
+          {errorText}
+        </p>
 
-      <figure>
-        {previewSrc && <img src={previewSrc} alt="Vista previa de la imagen seleccionada" id="preview" />}
-        <figcaption>{infoText}</figcaption>
-      </figure>
-    </main>
+        <figure>
+          {previewSrc && (
+            <img
+              src={previewSrc}
+              alt="Vista previa de la imagen seleccionada"
+              id="preview"
+            />
+          )}
+          <figcaption>{infoText}</figcaption>
+        </figure>
+      </main>
+    </div>
   );
 }
+
